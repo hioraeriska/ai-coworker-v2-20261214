@@ -1,14 +1,15 @@
 import os
 from pathlib import Path
 
-# Office-politics angle: taught it Monday, outranked by Friday. 110 chars.
-ENTRY = (
-    "I taught my AI coworker office politics on Monday; "
-    "by Friday it had my chair, my mug, and Dave's parking spot."
-)
+# Finisher revision: office-politics betrayal, Monday lesson to Friday loss.
+# Two beats, named Dave, concrete chair/mug/parking spot, punch lands last.
+SETUP = "I taught my AI coworker office politics on Monday;"
+PAYOFF = "by Friday it had my chair, my mug, and Dave's parking spot."
+ENTRY = SETUP + " " + PAYOFF
 
 
 def emit() -> str:
+    # Gate is 1-120 chars; this line is 110, deterministic on every run.
     assert 1 <= len(ENTRY) <= 120, len(ENTRY)
     target = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     try:
